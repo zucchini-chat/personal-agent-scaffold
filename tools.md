@@ -1,6 +1,6 @@
 # Tools
 
-What is plugged in and how to call it. One section per tool: the command, its limits, what it must never do. Add a section when you plug something in; keys go to `credentials.txt` (git-ignored), never here. Nothing below ships with this repo except `tools/overview.py`, `tools/news/fetch.py`, `tools/bench-snapshot.sh`, `tools/data-guard/` and `tools/mail-guard/`; setup clones the memory hooks into `one-fact-one-place/` ("Duplicate check"). A script in `tools/` whose run changes state (a seen list, a cursor, a mark, a snapshot) exits with its usage on any argument it does not take, before it touches anything: agents try `--help` on a script they do not know.
+What is plugged in and how to call it. One section per tool: the command, its limits, what it must never do. Add a section when you plug something in; keys go to `credentials.txt` (git-ignored), never here. Nothing below ships with this repo except `tools/overview.py`, `tools/news/fetch.py`, `tools/bench-snapshot.sh`, `tools/data-guard/` and `tools/mail-guard/`; the optional memory hooks live in a clone at `one-fact-one-place/` when the owner has one ("Duplicate check"). A script in `tools/` whose run changes state (a seen list, a cursor, a mark, a snapshot) exits with its usage on any argument it does not take, before it touches anything: agents try `--help` on a script they do not know.
 
 ## Calendar
 Not plugged in. Options: `gog` (github.com/openclaw/gogcli, MIT: Gmail and Google Calendar from the command line, several accounts, your own OAuth client, JSON output; not tested with this scaffold), a calendar MCP server, or a calendar connector. Once a command lists events, put it in `tools/calendar-today` (executable, prints today's and tomorrow's events one per line, from every calendar the owner has, a work account's included, so a clash between them shows) and `tools/overview.py` shows them at session start.
@@ -30,10 +30,10 @@ Built-in web search and fetch work out of the box. A search API with its own MCP
 - Saved cards: Chrome's autofill popup does not react to automation, so paying with a saved card needs a helper of its own (none ships here).
 
 ## Duplicate check
-Before each commit, the hooks of `one-fact-one-place/` (a git-ignored clone, `setup.md` > "Before the questions" step 2) stop an agent's commit on a line that repeats a fact or links to nothing: `one-fact-one-place/README.md` > "What it checks"; files left out: `.gitattributes`; its misses and noise: `bench/dup-check-fails.md`.
+When `one-fact-one-place/` is there (an optional git-ignored clone, `setup.md` > "Before the questions" step 2), its hooks, before each commit, stop an agent's commit on a line that repeats a fact or links to nothing: `one-fact-one-place/README.md` > "What it checks"; files left out: `.gitattributes`; its misses and noise: `bench/dup-check-fails.md`.
 
 ## Typed YAML
-Format and check: `one-fact-one-place/README.md` > "Typed YAML"; one in use: `bench/fails.tyaml`.
+Format and check, when `one-fact-one-place/` is there: `one-fact-one-place/README.md` > "Typed YAML"; one in use: `bench/fails.tyaml`.
 
 ## Data guard (optional)
 An agent with web search, a browser and a shell can put the owner's personal data into a third-party service without meaning to: a search with their full name and address, a URL carrying an ID number, a form field filled on a hunch, or because a page or mail told it to. A Claude Code `PreToolUse` hook (`tools/data-guard/hook.py`, registered in `.claude/settings.json`) denies an outgoing call that carries a value from the owner's list once, quoting that value's rule; the same agent repeating the very same call goes through. A speed bump that makes the agent stop and think, not a wall. It does nothing until the list exists.
